@@ -177,6 +177,12 @@ onUnmounted(() => {
           <span class="nickname">{{ danmu.nickName }}:</span>
           <span class="message">{{ danmu.text }}</span>
         </div>
+
+        <!-- 观众扫码进入手机发送页。网址写在图片里，换服务器地址或域名后要重新生成图片 -->
+        <div class="qr-card">
+          <img class="qr-image" src="@/assets/danmu-qr.png" alt="扫码发弹幕的二维码" />
+          <div class="qr-caption">扫码发弹幕</div>
+        </div>
       </div>
     </div>
 </template>
@@ -193,6 +199,33 @@ onUnmounted(() => {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+}
+
+/* 右下角二维码：层级高于弹幕，弹幕飘过时不会挡住它。
+   大小随屏幕短边缩放，后排观众扫不到的话把 24vmin 调大 */
+.qr-card {
+  position: absolute;
+  right: 3vmin;
+  bottom: 3vmin;
+  z-index: 2;
+  width: 24vmin;
+  padding: 1vmin;
+  background: #fff;
+  border-radius: 1.5vmin;
+  text-align: center;
+}
+
+.qr-image {
+  display: block;
+  width: 100%;
+}
+
+.qr-caption {
+  color: #000;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  font-size: 2.8vmin;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .danmu-item {
