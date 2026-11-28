@@ -99,11 +99,13 @@ function getRandomAnimationClass() {
 }
 
 // 匿名弹幕不在大屏幕上显示名字。
-// 判定：后端带 anonymous / isAnonymous 标记，或昵称为空、或昵称就是「匿名」「anonymous」
+// 判定：后端带 anonymous / isAnonymous 标记，或昵称为空，或昵称是下面几个匿名名字之一。
+// 手机端不填昵称时默认发「匿名同学」（danmu_mobile 的 DEFAULT_NICKNAME），要和它保持一致
+const ANONYMOUS_NAMES = ['匿名同学', '匿名', '匿名用户', 'anonymous'];
 function isAnonymous(data) {
   if (data.anonymous === true || data.isAnonymous === true) return true;
   const name = (data.nickName || '').trim().toLowerCase();
-  return !name || name === '匿名' || name === '匿名用户' || name === 'anonymous';
+  return !name || ANONYMOUS_NAMES.includes(name);
 }
 
 // 处理接收到的新弹幕
