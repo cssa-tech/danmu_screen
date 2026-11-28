@@ -98,6 +98,14 @@ function getRandomAnimationClass() {
   return animations[Math.floor(Math.random() * animations.length)];
 }
 
+// 匿名弹幕不在大屏幕上显示名字。
+// 判定：后端带 anonymous / isAnonymous 标记，或昵称为空、或昵称就是「匿名」「anonymous」
+function isAnonymous(data) {
+  if (data.anonymous === true || data.isAnonymous === true) return true;
+  const name = (data.nickName || '').trim().toLowerCase();
+  return !name || name === '匿名' || name === '匿名用户' || name === 'anonymous';
+}
+
 // 处理接收到的新弹幕
 function handleNewDanmu(data) {
     // 为弹幕生成唯一 ID（假设 data 里有 clientId 和 timestamp）
@@ -109,6 +117,7 @@ function handleNewDanmu(data) {
 
   const newDanmu = {
     ...data,
+    showName: !isAnonymous(data),
     renderKey: nextDanmuKey++,
     animationClass: getRandomAnimationClass(),
     topPosition: `${Math.random() * 80}vh`
@@ -174,7 +183,7 @@ onUnmounted(() => {
           :class="danmu.animationClass"
           :style="{ top: danmu.topPosition }"
         >
-          <span class="nickname">{{ danmu.nickName }}:</span>
+          <span v-if="danmu.showName" class="nickname">{{ danmu.nickName }}:</span>
           <span class="message">{{ danmu.text }}</span>
         </div>
 
